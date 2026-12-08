@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import { ProductPageLayout } from '@/components/technology/ProductPageLayout'
 import { ProductDemo } from '@/components/technology/ProductDemo'
+import { ProductVideo } from '@/components/technology/ProductVideo'
 import { FAQSchema } from '@/components/layout/FAQSchema'
+import { ProductVideoSchemas } from '@/components/layout/VideoSchema'
+import { DOMAINS } from '@/lib/domains'
+import { productVideos } from '@/lib/videos'
 import { FadeInView } from '@/components/animations/FadeInView'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
@@ -24,6 +28,7 @@ export const metadata: Metadata = {
 }
 
 const strategy = products.find((p) => p.id === 'category-strategy')!
+const video = productVideos['category-strategy']
 
 const demoSlides = [
   {
@@ -177,10 +182,18 @@ export default function CategoryStrategyPage() {
   return (
     <>
     <FAQSchema faqs={productFaqs['category-strategy']} />
+    <ProductVideoSchemas origin={DOMAINS.technology} productIds={['category-strategy']} />
     <ProductPageLayout
       product={strategy}
       ctaText="See Category Strategy in Action"
-      demo={<ProductDemo slides={demoSlides} interval={6} className="mb-12" />}
+      demo={
+        <ProductVideo
+          src={video.src}
+          poster={video.poster}
+          label={video.name}
+          className="mb-12"
+        />
+      }
     >
       {/* Methodology */}
       <section className="section-padding">
@@ -222,6 +235,26 @@ export default function CategoryStrategyPage() {
               Every module ends with an insight written by your team: the so-what that carries the
               strategy story from first analysis to final recommendation.
             </p>
+          </FadeInView>
+        </div>
+      </section>
+
+      {/* Inside the platform */}
+      <section className="section-padding border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <FadeInView>
+            <SectionHeading
+              title="Inside the Platform"
+              subtitle="Screenshots from the platform: the strategy portfolio, the guided module path, AI drafting and field-by-field review, price indices and Kraljic positioning."
+              dark
+              centered
+              className="mb-10"
+            />
+          </FadeInView>
+          <FadeInView>
+            <div className="max-w-[1000px] mx-auto">
+              <ProductDemo slides={demoSlides} interval={6} />
+            </div>
           </FadeInView>
         </div>
       </section>

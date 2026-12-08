@@ -82,3 +82,6 @@ Thumbs.db
 nul
 
 .vercel
+
+# Local work files (backups, probe outputs, evidence); kept out of git, include in backups
+/Temp/

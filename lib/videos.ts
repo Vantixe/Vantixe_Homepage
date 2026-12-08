@@ -43,6 +43,15 @@ export const productVideos = {
     uploadDate: '2026-09-02',
     duration: 'PT1M50S',
   },
+  'category-strategy': {
+    src: '/videos/category-strategy-promo.mp4',
+    poster: '/videos/category-strategy-promo-poster.jpg',
+    name: 'See Category Strategy in Action',
+    description:
+      'A guided path from category profile to tracked execution: AI drafts from your knowledge base and market intelligence, your team approves every decision, with Vantixe Category Strategy.',
+    uploadDate: '2026-09-11',
+    duration: 'PT1M35S',
+  },
 } satisfies Record<string, ProductVideoAsset>
 
 export type ProductVideoId = keyof typeof productVideos

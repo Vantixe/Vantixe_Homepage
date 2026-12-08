@@ -146,7 +146,7 @@ only if a machine or chat log holding them is lost or shared.
 | `/` | `/technology` | Technology platform overview |
 | `/tprm` | `/technology/tprm` | TPRM product page (promo video + screenshot carousel) |
 | `/sourcing-agent` | `/technology/sourcing-agent` | Autonomous Sourcing and Negotiation page (promo video + screenshot carousel) |
-| `/category-strategy` | `/technology/category-strategy` | Category Strategy product page (screenshot carousel) |
+| `/category-strategy` | `/technology/category-strategy` | Category Strategy product page (promo video + screenshot carousel) |
 | `/security` | `/technology/security` | ISO 27001 certification and security controls |
 | `/contact`, `/thank-you`, `/book`, `/privacy` | same paths | Served unchanged on vantixe.ai (middleware passthrough) |
 
