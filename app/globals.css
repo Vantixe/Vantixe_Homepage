@@ -66,16 +66,6 @@ body {
   animation: gradient-shift 6s ease infinite;
 }
 
-/* ===== Status Badge Pulse ===== */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.5); }
-}
-
-.pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
 /* ===== Floating Animation (Integration Hub) ===== */
 @keyframes levitate {
   0%, 100% { transform: translateY(0px); }
