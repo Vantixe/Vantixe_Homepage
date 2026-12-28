@@ -71,6 +71,29 @@ const nextConfig: NextConfig = {
         destination: '/sourcing-agent',
         permanent: true,
       },
+      // One URL per page. Both domains are served by this one app, so without
+      // these every page also answers under a second address and Google files it
+      // as a duplicate. /contact, /book, /thank-you and /privacy stay on both
+      // domains on purpose: the form and its tracking run on the visitor's own
+      // domain. Scoped by host, so localhost and the platform URL are untouched.
+      {
+        source: '/technology/:path*',
+        has: [{ type: 'host', value: '(?:www\\.vantixe\\.com|vantixe\\.ai)' }],
+        destination: 'https://vantixe.ai/:path*',
+        permanent: true,
+      },
+      {
+        source: '/about',
+        has: [{ type: 'host', value: 'vantixe\\.ai' }],
+        destination: 'https://www.vantixe.com/about',
+        permanent: true,
+      },
+      {
+        source: '/services/:path*',
+        has: [{ type: 'host', value: 'vantixe\\.ai' }],
+        destination: 'https://www.vantixe.com/services/:path*',
+        permanent: true,
+      },
       {
         source: '/index.html',
         destination: '/',

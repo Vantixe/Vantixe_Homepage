@@ -11,7 +11,9 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/_next/'],
+      // Do not add '/_next/' here: it holds the scripts, styles and optimised
+      // images that Google needs to render the pages.
+      disallow: ['/api/'],
     },
     sitemap: isAi
       ? `${DOMAINS.technology}/sitemap.xml`

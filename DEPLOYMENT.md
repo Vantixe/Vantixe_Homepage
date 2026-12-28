@@ -39,6 +39,12 @@ The middleware (`middleware.ts`) does:
 `NextResponse.next()`, so any route in `app/` is also served on the `.ai` domain at the same
 path (`vantixe.ai/contact`, `vantixe.ai/thank-you`, `vantixe.ai/book`, `vantixe.ai/privacy`
 all work). The rewrite list only maps the `.ai` root paths onto `/technology/*`.
+
+**One URL per page.** `next.config.ts` permanently redirects the duplicate addresses:
+`/technology/*` on both domains goes to the `vantixe.ai` root path, and `/about` and
+`/services/*` on `vantixe.ai` go to `www.vantixe.com`. Localhost and the Railway URL are
+not redirected. Link to technology pages with `techHref()` from `lib/domains.ts`.
+
 - Sets a `vantixe-domain` cookie so the Navbar knows which theme to show
 
 ## DNS Configuration
