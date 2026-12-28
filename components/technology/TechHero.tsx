@@ -3,7 +3,16 @@
 import { FadeInView } from '@/components/animations/FadeInView'
 import { GradientText } from '@/components/ui/GradientText'
 
-export function TechHero() {
+interface TechHeroProps {
+  /** 'h1' where this is the page's main heading, 'h2' as a section elsewhere. */
+  as?: 'h1' | 'h2'
+  title?: string
+}
+
+export function TechHero({
+  as: Heading = 'h2',
+  title = 'AI-Powered Procurement Technology',
+}: TechHeroProps) {
   return (
     <div className="text-center mb-20">
       <FadeInView>
@@ -13,9 +22,9 @@ export function TechHero() {
       </FadeInView>
 
       <FadeInView delay={0.1}>
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-          <GradientText>AI-Powered Procurement Technology</GradientText>
-        </h2>
+        <Heading className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          <GradientText>{title}</GradientText>
+        </Heading>
       </FadeInView>
 
       <FadeInView delay={0.2}>

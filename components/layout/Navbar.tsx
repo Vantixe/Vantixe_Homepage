@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { getTechUrl, getConsultingUrl } from '@/lib/domains'
+import { DOMAINS, getTechUrl, getConsultingUrl, techHref } from '@/lib/domains'
 
 interface NavLink {
   label: string
@@ -83,22 +83,20 @@ export function Navbar() {
     : { label: 'Technology', href: getTechUrl('/'), arrow: true }
 
   function resolveHref(href: string) {
-    if (isTech && isOnAiDomain) {
-      return href.replace(/^\/technology/, '') || '/'
-    }
-    if (!isTech && href.startsWith('/technology')) {
-      return getTechUrl(href)
-    }
-    return href
+    return href.startsWith('/technology') ? techHref(href) : href
   }
 
   function isExternal(href: string) {
+    // Technology pages link by absolute URL but are same-site from here, so they
+    // keep next/link and its instant navigation.
+    if (isTech && href.startsWith(DOMAINS.technology)) return false
     return href.startsWith('http')
   }
 
   function isActive(link: NavLink) {
-    const href = resolveHref(link.href)
-    if (pathname === href) return true
+    // The browser sees /tprm where the server sees /technology/tprm.
+    const local = (p: string) => (isTech ? p.replace(/^\/technology/, '') || '/' : p)
+    if (local(pathname) === local(link.href)) return true
     if (link.children?.some((c) => pathname === resolveHref(c.href))) return true
     return false
   }
@@ -117,7 +115,7 @@ export function Navbar() {
     >
       <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
         {/* Logo */}
-        <Link href={isTech ? (isOnAiDomain ? '/' : '/technology') : '/'} className="flex-shrink-0">
+        <Link href={isTech ? techHref('/technology') : '/'} className="flex-shrink-0">
           {isTech ? (
             <Image
               src="/images/logo-white.svg"

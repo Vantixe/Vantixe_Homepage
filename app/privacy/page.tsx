@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { techHref } from '@/lib/domains'
 import { CERTIFIED_COMPANY_PHRASE } from '@/lib/security'
 
 /**
@@ -146,7 +147,7 @@ export default function PrivacyPage() {
           <p className="mb-10">
             {CERTIFIED_COMPANY_PHRASE}. Our information security management system covers how we
             operate these sites, our advisory work and the software products we build.{' '}
-            <Link href="/technology/security" className={linkClass}>
+            <Link href={techHref('/technology/security')} className={linkClass}>
               Read more about our security controls
             </Link>
             .

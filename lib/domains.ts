@@ -18,6 +18,15 @@ export function getTechUrl(path: string): string {
 }
 
 /**
+ * Link target for a /technology/* page. Production links straight to the
+ * canonical vantixe.ai URL, so crawlers never meet the duplicate path. The dev
+ * server keeps the local path so the pages stay clickable on localhost.
+ */
+export function techHref(path: string): string {
+  return process.env.NODE_ENV === 'development' ? path : getTechUrl(path)
+}
+
+/**
  * Maps consulting paths to vantixe.com.
  * e.g. /about → https://www.vantixe.com/about
  */

@@ -6,6 +6,7 @@ import { GradientText } from '@/components/ui/GradientText'
 import { MetricsBar } from '@/components/ui/MetricsBar'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Button } from '@/components/ui/Button'
+import { techHref } from '@/lib/domains'
 import { CERTIFIED_COMPANY_PHRASE } from '@/lib/security'
 import type { Product } from '@/lib/products'
 import { BOOK_PATH } from '@/lib/booking'
@@ -84,7 +85,7 @@ export function ProductPageLayout({
               The certificate covers our information security management system,
               including how this software is developed and operated.{' '}
               <Link
-                href="/technology/security"
+                href={techHref('/technology/security')}
                 className="text-accent-mint hover:text-white transition-colors font-medium whitespace-nowrap"
               >
                 Security details {'→'}

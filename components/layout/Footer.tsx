@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { techHref, getConsultingUrl } from '@/lib/domains'
 import { CERTIFIED_COMPANY_PHRASE } from '@/lib/security'
 
 export function Footer() {
@@ -27,7 +28,7 @@ export function Footer() {
                 conditions of use, see lib/security.ts before editing. */}
             <div className="mt-6">
               <Link
-                href="/technology/security"
+                href={techHref('/technology/security')}
                 className="text-sm text-white/70 hover:text-white transition-colors"
               >
                 {CERTIFIED_COMPANY_PHRASE}
@@ -48,13 +49,13 @@ export function Footer() {
                 Home
               </Link>
               <Link
-                href="/about"
+                href={getConsultingUrl('/about')}
                 className="text-sm text-white/70 hover:text-white transition-colors"
               >
                 About
               </Link>
               <Link
-                href="/services"
+                href={getConsultingUrl('/services')}
                 className="text-sm text-white/70 hover:text-white transition-colors"
               >
                 Services

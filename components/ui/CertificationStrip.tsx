@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { FadeInView } from '@/components/animations/FadeInView'
 import { CertificationBadge } from '@/components/ui/CertificationBadge'
+import { techHref } from '@/lib/domains'
 import { CERTIFIED_COMPANY_PHRASE, SCOPE_SUMMARY } from '@/lib/security'
 
 interface CertificationStripProps {
@@ -62,7 +63,7 @@ export function CertificationStrip({
         </div>
 
         <Link
-          href="/technology/security"
+          href={techHref('/technology/security')}
           className={`flex-shrink-0 text-sm font-semibold transition-colors ${
             dark
               ? 'text-accent-mint hover:text-white'
