@@ -11,14 +11,14 @@ import { DOMAINS } from '@/lib/domains'
 import { SHOW_CERTIFICATION_STRIP } from '@/lib/security'
 
 export const metadata: Metadata = {
-  title: 'Technology Platform',
+  title: 'AI Procurement Software: TPRM, Sourcing & Category Strategy',
   description:
     'AI-powered procurement technology by Vantixe. Enterprise-grade platforms for third-party risk management, autonomous sourcing and negotiation, and category strategy.',
   alternates: {
     canonical: 'https://vantixe.ai/',
   },
   openGraph: {
-    title: 'Technology Platform',
+    title: 'AI Procurement Software: TPRM, Sourcing & Category Strategy',
     description:
       'AI-powered procurement technology by Vantixe. Enterprise-grade platforms for third-party risk management, autonomous sourcing and negotiation, and category strategy.',
     url: 'https://vantixe.ai/',
@@ -34,7 +34,7 @@ export default function TechnologyPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(10,138,173,0.1)_0%,transparent_60%)] pointer-events-none" />
 
         <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-          <TechHero />
+          <TechHero as="h1" title="AI-Powered Procurement Software" />
 
           {/* Philosophy */}
           <div className="glass rounded-2xl p-8 md:p-12 mb-20 max-w-3xl mx-auto text-center">
